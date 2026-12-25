@@ -68,6 +68,17 @@ footer p{color:var(--muted);max-width:640px;margin:12px auto 24px}
 .modal-hero h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:56px;line-height:1;letter-spacing:.03em}
 .modal-body{padding:26px 42px 38px}.modal-body p{color:#d4d4d4;margin-bottom:16px}
 .close{float:right;background:#101827;color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
+#splash div{animation:splashZoom 1.8s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 34px rgba(34,211,238,.75))}
+#splash:after{content:"SHRUTI PATIL";position:absolute;bottom:18vh;letter-spacing:.55em;font-weight:800;color:#a5f3fc;animation:fadeUp 1.2s ease .45s both}
+.hero-inner>*{animation:fadeUp .9s ease both}.hero-inner>*:nth-child(2){animation-delay:.18s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.card,.skill{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease,box-shadow .25s ease}
+.card.show,.skill.show{opacity:1;transform:none}
+.card:hover{transform:translateY(-6px) scale(1.045)}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
+.card:hover .poster:after{transform:translateX(120%)}
+.logo{background-size:200% auto;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
 @media(max-width:820px){.navlinks{display:none}.hero-inner{grid-template-columns:1fr}.photo-card{justify-self:start;width:220px}.card{flex-basis:258px}}
 </style>
 </head>
@@ -170,6 +181,10 @@ footer p{color:var(--muted);max-width:640px;margin:12px auto 24px}
 document.querySelectorAll('#projects .card').forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();document.getElementById('mTitle').textContent=c.querySelector('h3').textContent;document.getElementById('mTag').textContent=c.querySelector('.tag').textContent;document.getElementById('mDesc').textContent=c.querySelector('.body p').textContent;document.getElementById('mMetric').textContent=c.querySelector('.metric').textContent;document.getElementById('mTech').textContent=c.querySelector('.tech').textContent;document.getElementById('mLink').href=c.href;document.getElementById('modal').style.display='block';document.body.style.overflow='hidden';});});
 function closeModal(){document.getElementById('modal').style.display='none';document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+</script>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('show')},(i%5)*90);io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.card,.skill').forEach(function(el){io.observe(el);});
 </script>
 </body>
 </html>
